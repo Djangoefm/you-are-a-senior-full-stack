@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord - SCOLARIA{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 mb-1">Tableau de bord</h1>
+    <p class="text-muted mb-0">Vue générale de la gestion scolaire.</p>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="metric"><span>Élèves</span><strong>{{ total_eleves }}</strong></div></div>
+  <div class="col-md-3"><div class="metric"><span>Enseignants</span><strong>{{ total_enseignants }}</strong></div></div>
+  <div class="col-md-3"><div class="metric"><span>Moyenne générale</span><strong>{{ moyenne_generale }}/20</strong></div></div>
+  <div class="col-md-3"><div class="metric"><span>Élèves à risque</span><strong>{{ eleves_a_risque|length }}</strong></div></div>
+</div>
+
+{% if mon_eleve %}
+  <section class="panel mb-4">
+    <h2 class="h5">{{ mon_eleve }}</h2>
+    <p class="mb-2">Moyenne: <strong>{{ mon_eleve.calculer_moyenne }}/20</strong></p>
+    <p class="mb-2">Absences: <strong>{{ mon_eleve.total_absences }}</strong></p>
+    <p class="mb-3">Statut: <span class="badge {% if mon_eleve.est_a_risque %}text-bg-danger{% else %}text-bg-success{% endif %}">{{ mon_eleve.statut_prediction }}</span></p>
+    <a class="btn btn-primary btn-sm" href="{% url 'bulletin_pdf' mon_eleve.pk %}">Télécharger le bulletin</a>
+  </section>
+{% endif %}
+
+<section class="panel">
+  <h2 class="h5 mb-3">Suivi intelligent</h2>
+  {% if eleves_a_risque %}
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Élève</th><th>Classe</th><th>Moyenne</th><th>Absences</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for eleve in eleves_a_risque %}
+            <tr>
+              <td>{{ eleve }}</td>
+              <td>{{ eleve.classe }}</td>
+              <td>{{ eleve.calculer_moyenne }}/20</td>
+              <td>{{ eleve.total_absences }}</td>
+              <td><a class="btn btn-outline-primary btn-sm" href="{% url 'bulletin_pdf' eleve.pk %}">Bulletin</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted mb-0">Aucun élève à risque pour le moment.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Matières - SCOLARIA{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="h3">Matières</h1>
+  {% if user.is_staff %}<a class="btn btn-primary" href="{% url 'matiere_create' %}"><i class="bi bi-plus-lg"></i> Ajouter</a>{% endif %}
+</div>
+<section class="panel">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Nom</th><th>Coefficient</th><th></th></tr></thead>
+      <tbody>
+        {% for matiere in matieres %}
+          <tr>
+            <td>{{ matiere.nom }}</td>
+            <td>{{ matiere.coefficient }}</td>
+            <td class="text-end">
+              {% if user.is_staff %}
+                <a class="btn btn-outline-secondary btn-sm" href="{% url 'matiere_update' matiere.pk %}">Modifier</a>
+                <a class="btn btn-outline-danger btn-sm" href="{% url 'matiere_delete' matiere.pk %}">Supprimer</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3" class="text-muted">Aucune matière enregistrée.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

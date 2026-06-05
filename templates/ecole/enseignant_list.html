@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Enseignants - SCOLARIA{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="h3">Enseignants</h1>
+  {% if user.is_staff %}<a class="btn btn-primary" href="{% url 'enseignant_create' %}"><i class="bi bi-plus-lg"></i> Ajouter</a>{% endif %}
+</div>
+<section class="panel">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Nom</th><th>Téléphone</th><th>Matières</th><th></th></tr></thead>
+      <tbody>
+        {% for enseignant in enseignants %}
+          <tr>
+            <td>{{ enseignant }}</td>
+            <td>{{ enseignant.telephone|default:"-" }}</td>
+            <td>{% for matiere in enseignant.matieres.all %}<span class="badge text-bg-light">{{ matiere }}</span> {% empty %}-{% endfor %}</td>
+            <td class="text-end">
+              {% if user.is_staff %}
+                <a class="btn btn-outline-secondary btn-sm" href="{% url 'enseignant_update' enseignant.pk %}">Modifier</a>
+                <a class="btn btn-outline-danger btn-sm" href="{% url 'enseignant_delete' enseignant.pk %}">Supprimer</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-muted">Aucun enseignant enregistré.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

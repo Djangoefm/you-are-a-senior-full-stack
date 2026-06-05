@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Parents - SCOLARIA{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="h3">Parents</h1>
+  <a class="btn btn-primary" href="{% url 'parent_create' %}"><i class="bi bi-plus-lg"></i> Ajouter</a>
+</div>
+<section class="panel">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Nom</th><th>Téléphone</th><th>Enfant</th><th></th></tr></thead>
+      <tbody>
+        {% for parent in parents %}
+          <tr>
+            <td>{{ parent }}</td>
+            <td>{{ parent.telephone|default:"-" }}</td>
+            <td>{{ parent.enfant }}</td>
+            <td class="text-end">
+              <a class="btn btn-outline-secondary btn-sm" href="{% url 'parent_update' parent.pk %}">Modifier</a>
+              <a class="btn btn-outline-danger btn-sm" href="{% url 'parent_delete' parent.pk %}">Supprimer</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-muted">Aucun parent enregistré.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

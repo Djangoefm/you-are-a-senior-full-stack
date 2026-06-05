@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Élèves - SCOLARIA{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="h3">Élèves</h1>
+  {% if user.is_staff %}<a class="btn btn-primary" href="{% url 'eleve_create' %}"><i class="bi bi-plus-lg"></i> Ajouter</a>{% endif %}
+</div>
+<section class="panel">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Nom</th><th>Classe</th><th>Moyenne</th><th>Absences</th><th>Statut</th><th></th></tr></thead>
+      <tbody>
+        {% for eleve in eleves %}
+          <tr>
+            <td>{{ eleve }}</td>
+            <td>{{ eleve.classe }}</td>
+            <td>{{ eleve.calculer_moyenne }}/20</td>
+            <td>{{ eleve.total_absences }}</td>
+            <td><span class="badge {% if eleve.est_a_risque %}text-bg-danger{% else %}text-bg-success{% endif %}">{{ eleve.statut_prediction }}</span></td>
+            <td class="text-end">
+              <a class="btn btn-outline-primary btn-sm" href="{% url 'bulletin_pdf' eleve.pk %}">Bulletin</a>
+              {% if user.is_staff %}
+                <a class="btn btn-outline-secondary btn-sm" href="{% url 'eleve_update' eleve.pk %}">Modifier</a>
+                <a class="btn btn-outline-danger btn-sm" href="{% url 'eleve_delete' eleve.pk %}">Supprimer</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-muted">Aucun élève enregistré.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

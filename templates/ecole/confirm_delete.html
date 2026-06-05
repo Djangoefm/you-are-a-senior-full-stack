@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Suppression - SCOLARIA{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1 class="h4">Confirmer la suppression</h1>
+  <p>Voulez-vous vraiment supprimer « {{ object }} » ?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Supprimer</button>
+    <a class="btn btn-light" href="javascript:history.back()">Annuler</a>
+  </form>
+</section>
+{% endblock %}

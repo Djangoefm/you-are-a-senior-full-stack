@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Absences - SCOLARIA{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="h3">Absences</h1>
+  {% if user.is_staff or user.enseignant %}<a class="btn btn-primary" href="{% url 'absence_create' %}"><i class="bi bi-plus-lg"></i> Ajouter</a>{% endif %}
+</div>
+<section class="panel">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Élève</th><th>Date</th><th>État</th><th>Motif</th><th></th></tr></thead>
+      <tbody>
+        {% for absence in absences %}
+          <tr>
+            <td>{{ absence.eleve }}</td>
+            <td>{{ absence.date }}</td>
+            <td>
+              {% if absence.justifiee %}
+                <span class="badge text-bg-success">Justifiée</span>
+              {% else %}
+                <span class="badge text-bg-warning">Non justifiée</span>
+              {% endif %}
+            </td>
+            <td>{{ absence.motif|default:"-" }}</td>
+            <td class="text-end">
+              {% if user.is_staff or user.enseignant %}
+                <a class="btn btn-outline-secondary btn-sm" href="{% url 'absence_update' absence.pk %}">Modifier</a>
+                <a class="btn btn-outline-danger btn-sm" href="{% url 'absence_delete' absence.pk %}">Supprimer</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-muted">Aucune absence enregistrée.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
